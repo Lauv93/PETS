@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte - Sistema PETS</title>
+
+<link rel="stylesheet" href="/static/reporte.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>Sistema PETS</h1>
+</header>
+
+<main>
+
+<section>
+
+<h2>Reporte de Mascotas, Clientes y Medicamentos</h2>
+
+<table>
+
+<tr>
+<th>Mascota</th>
+<th>Cliente</th>
+<th>Medicamento</th>
+<th>Dosis</th>
+</tr>
+
+{% for dato in datos %}
+
+<tr>
+<td>{{dato[0]}}</td>
+<td>{{dato[1]}} {{dato[2]}}</td>
+<td>{{dato[3]}}</td>
+<td>{{dato[4]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</section>
+
+<section>
+
+<nav>
+<a href="/">Inicio</a> 
+<a href="/clientes">Clientes</a> 
+<a href="/medicamentos">Medicamentos</a> 
+<a href="/mascotas">Mascotas</a> 
+<a href="/reporte">Reportes</a>
+</nav>
+
+</section>
+
+</main>
+
+</body>
+</html>

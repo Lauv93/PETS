@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Mascotas</title>
+
+    <link rel="stylesheet" href="/static/mascotas.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Sistema PETS</h1>
+</header>
+
+<main>
+
+<section>
+
+<h2>Registro de Mascotas</h2>
+
+<form action="/agregar_mascota" method="POST">
+
+<input type="text" name="nombre" placeholder="Nombre" required>
+<br>
+
+<input type="text" name="raza" placeholder="Raza">
+<br>
+
+<input type="number" name="edad" placeholder="Edad">
+<br>
+
+<input type="text" name="peso" placeholder="Peso">
+<br>
+
+<input type="text" name="cliente_id" placeholder="Cedula Cliente">
+<br>
+
+<input type="number" name="medicamento_id" placeholder="ID Medicamento">
+<br><br>
+
+<button type="submit">Guardar Mascota</button>
+
+</form>
+
+</section>
+
+
+<section>
+
+<h2>Lista de Mascotas</h2>
+
+<table class="tabla-mascotas"> 
+
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Raza</th>
+<th>Edad</th>
+<th>Peso</th>
+<th>Cliente</th>
+<th>Medicamento</th>
+<th>Acciones</th>
+</tr>
+
+{% for mascota in mascotas %}
+
+<tr>
+<td>{{mascota[0]}}</td>
+<td>{{mascota[1]}}</td>
+<td>{{mascota[2]}}</td>
+<td>{{mascota[3]}}</td>
+<td>{{mascota[4]}}</td>
+<td>{{mascota[5]}}</td>
+<td>{{mascota[6]}}</td>
+
+<td>
+<a href="/eliminar_mascota/{{mascota[0]}}">Eliminar</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<nav>
+    <a href="/">Inicio</a> 
+    <a href="/clientes">Clientes</a> 
+    <a href="/medicamentos">Medicamentos</a> 
+    <a href="/reporte">Reportes</a>
+</nav>
+<br>
+</section>
+
+</main>
+
+</body>
+</html>

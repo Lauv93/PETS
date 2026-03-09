@@ -1,0 +1,67 @@
+CREATE DATABASE pets;
+
+USE pets;
+
+CREATE TABLE clientes(
+    cedula VARCHAR(20) PRIMARY KEY,
+    nombres VARCHAR(100),
+    apellidos VARCHAR(100),
+    direccion VARCHAR(200),
+    telefono VARCHAR(20)
+);
+
+CREATE TABLE medicamentos(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    descripcion TEXT,
+    dosis VARCHAR(100)
+);
+
+CREATE TABLE mascotas(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    raza VARCHAR(100),
+    edad INT,
+    peso FLOAT,
+    cliente_id VARCHAR(20),
+    medicamento_id INT,
+
+    FOREIGN KEY(cliente_id) REFERENCES clientes(cedula),
+    FOREIGN KEY(medicamento_id) REFERENCES medicamentos(id)
+);
+
+select * from clientes
+select * from medicamentos
+select * from mascotas
+
+INSERT INTO clientes (cedula, nombres, apellidos, direccion, telefono) VALUES
+('1001','Laura','Velez','Calle 10 #15-20','3001234567'),
+('1002','Juan','Perez','Carrera 20 #8-30','3012345678'),
+('1003','Maria','Gomez','Calle 5 #12-40','3023456789'),
+('1004','Carlos','Ramirez','Carrera 18 #22-10','3034567890'),
+('1005','Ana','Martinez','Calle 30 #14-50','3045678901'),
+('1006','Luis','Torres','Carrera 7 #9-60','3056789012'),
+('1007','Sofia','Castro','Calle 25 #11-15','3067890123'),
+('1008','Andres','Morales','Carrera 12 #6-80','3078901234');
+
+INSERT INTO mascotas (nombre, raza, edad, peso, cliente_id, medicamento_id) VALUES
+('Firulais','Labrador',3,2,'1001',3),
+('Misu','Siames',2,33,'1001',6),
+('Max','Pastor Aleman',5,7,'1002',4),
+('Luna','Persa',4,2,'1003',7),
+('Rocky','Bulldog',6,10,'1004',10),
+('Nala','Criollo',1,4,'1005',8),
+('Toby','Poodle',2,4,'1006',6),
+('Simba','Maine Coon',3,2,'1007',5),
+('Bruno','Golden Retriever',4,9,'1008',3),
+('Kira','Husky',2,11,'1003',10);
+
+INSERT INTO medicamentos (nombre, descripcion, dosis) VALUES
+('Amoxicilina','Antibiotico para infecciones bacterianas','1 tableta cada 12 horas'),
+('Ivermectina','Antiparasitario interno','1 dosis cada mes'),
+('Ketoconazol','Tratamiento para hongos','1 tableta diaria'),
+('Carprofeno','Antiinflamatorio para dolor','1 tableta cada 24 horas'),
+('Meloxicam','Antiinflamatorio','0.5 mg por kg'),
+('Doxiciclina','Antibiotico de amplio espectro','1 tableta cada 12 horas'),
+('Prednisolona','Corticosteroide','segun peso del animal'),
+('Enrofloxacina','Antibiotico veterinario','1 tableta cada 24 horas');

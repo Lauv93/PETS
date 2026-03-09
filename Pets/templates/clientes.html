@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Clientes</title>
+
+<link rel="stylesheet" href="/static/clientes.css">
+
+</head>
+
+<body>
+
+<header class="encabezado">
+<h1>Sistema PETS</h1>
+</header>
+
+
+<main class="contenedor">
+
+<section class="formulario">
+
+<h2>Registro de Clientes</h2>
+
+<form action="/agregar_cliente" method="POST">
+
+<input type="text" name="cedula" placeholder="Cédula" required>
+
+<input type="text" name="nombres" placeholder="Nombres" required>
+
+<input type="text" name="apellidos" placeholder="Apellidos" required>
+
+<input type="text" name="direccion" placeholder="Dirección">
+
+<input type="text" name="telefono" placeholder="Teléfono">
+
+<button type="submit">Guardar Cliente</button>
+
+</form>
+
+</section>
+
+
+<section class="tabla">
+
+<h2>Lista de Clientes</h2>
+
+<table>
+
+<tr>
+<th>Cédula</th>
+<th>Nombres</th>
+<th>Apellidos</th>
+<th>Dirección</th>
+<th>Teléfono</th>
+<th>Acciones</th>
+</tr>
+
+{% for cliente in clientes %}
+
+<tr>
+<td>{{cliente[0]}}</td>
+<td>{{cliente[1]}}</td>
+<td>{{cliente[2]}}</td>
+<td>{{cliente[3]}}</td>
+<td>{{cliente[4]}}</td>
+
+<td class="acciones">
+<a href="/editar_cliente/{{cliente[0]}}">Editar</a>
+<a href="/eliminar_cliente/{{cliente[0]}}">Eliminar</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<nav class="menu">
+
+<a href="/">Inicio</a>
+<a href="/medicamentos">Medicamentos</a>
+<a href="/mascotas">Mascotas</a>
+<a href="/reporte">Reportes</a>
+
+</nav>
+
+</section>
+
+</main>
+
+</body>
+</html>

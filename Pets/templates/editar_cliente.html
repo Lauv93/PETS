@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editar Cliente</title>
+
+<link rel="stylesheet" href="/static/clientes.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>Sistema PETS</h1>
+</header>
+
+<main>
+
+<section>
+
+<h2>Editar Cliente</h2>
+
+<form action="/actualizar_cliente" method="POST">
+
+<input type="hidden" name="cedula" value="{{cliente[0]}}">
+
+<input type="text" name="nombres" value="{{cliente[1]}}" required>
+
+<input type="text" name="apellidos" value="{{cliente[2]}}" required>
+
+<input type="text" name="direccion" value="{{cliente[3]}}">
+
+<input type="text" name="telefono" value="{{cliente[4]}}">
+
+<button type="submit">Actualizar Cliente</button>
+
+</form>
+
+<br>
+
+<nav>
+<a href="/clientes">Volver a Clientes</a>
+</nav>
+
+</section>
+
+</main>
+
+</body>
+</html>

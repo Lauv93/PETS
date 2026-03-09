@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Medicamentos</title>
+
+<link rel="stylesheet" href="/static/medicamentos.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>Sistema PETS</h1>
+</header>
+
+<main>
+
+<section>
+
+<h2>Registro de Medicamentos</h2>
+
+<form action="/agregar_medicamento" method="POST">
+
+<input type="text" name="nombre" placeholder="Nombre" required>
+
+<input type="text" name="descripcion" placeholder="Descripción">
+
+<input type="text" name="dosis" placeholder="Dosis">
+
+<button type="submit">Guardar Medicamento</button>
+
+</form>
+
+</section>
+
+
+<section>
+
+<h2>Lista de Medicamentos</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Descripción</th>
+<th>Dosis</th>
+<th>Acciones</th>
+</tr>
+
+{% for medicamento in medicamentos %}
+
+<tr>
+<td>{{medicamento[0]}}</td>
+<td>{{medicamento[1]}}</td>
+<td>{{medicamento[2]}}</td>
+<td>{{medicamento[3]}}</td>
+
+<td>
+<a href="/editar_medicamento/{{medicamento[0]}}">Editar</a>
+<a href="/eliminar_medicamento/{{medicamento[0]}}">Eliminar</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<nav>
+<a href="/">Inicio</a> 
+<a href="/clientes">Clientes</a> 
+<a href="/mascotas">Mascotas</a> 
+<a href="/reporte">Reportes</a>
+</nav>
+
+</section>
+
+</main>
+
+</body>
+</html>

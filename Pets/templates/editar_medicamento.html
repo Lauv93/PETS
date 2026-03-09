@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editar Medicamento</title>
+
+<link rel="stylesheet" href="/static/medicamentos.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>Sistema PETS</h1>
+</header>
+
+<main>
+
+<section>
+
+<h2>Editar Medicamento</h2>
+
+<form action="/actualizar_medicamento" method="POST">
+
+<input type="hidden" name="id" value="{{medicamento[0]}}">
+
+<input type="text" name="nombre" value="{{medicamento[1]}}" required>
+
+<input type="text" name="descripcion" value="{{medicamento[2]}}">
+
+<input type="text" name="dosis" value="{{medicamento[3]}}">
+
+<button type="submit">Actualizar Medicamento</button>
+
+</form>
+
+<br>
+
+<nav>
+<a href="/medicamentos">Volver a Medicamentos</a>
+</nav>
+
+</section>
+
+</main>
+
+</body>
+</html>
