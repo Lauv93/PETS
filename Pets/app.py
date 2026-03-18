@@ -44,14 +44,7 @@ def agregar_cliente():
 
     return redirect('/clientes')
 
-@app.route('/eliminar_cliente/<cedula>')
-def eliminar_cliente(cedula):
 
-    cursor = mysql.connection.cursor()
-    cursor.execute("DELETE FROM clientes WHERE cedula=%s",(cedula,))
-    mysql.connection.commit()
-
-    return redirect('/clientes')
 
 @app.route('/editar_cliente/<cedula>')
 def editar_cliente(cedula):
@@ -79,6 +72,15 @@ def actualizar_cliente():
         WHERE cedula=%s
     """,(nombres,apellidos,direccion,telefono,cedula))
 
+    mysql.connection.commit()
+
+    return redirect('/clientes')
+
+@app.route('/eliminar_cliente/<cedula>')
+def eliminar_cliente(cedula):
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("DELETE FROM clientes WHERE cedula=%s",(cedula,))
     mysql.connection.commit()
 
     return redirect('/clientes')
@@ -190,6 +192,33 @@ def agregar_mascota():
 
     mysql.connection.commit()
 
+    return redirect('/mascotas')
+
+@app.route('/editar_mascota/<int:id>')
+def editar_mascota(id):
+    cursor = mysql.connection.cursor()
+    cursor.execute("SELECT * FROM mascotas WHERE id = %s", (id,))
+    mascota = cursor.fetchone()
+    return render_template('editar_mascota.html', mascota=mascota)
+
+@app.route('/actualizar_mascota', methods=['POST'])
+def actualizar_mascota():
+    id = request.form['id']
+    nombre = request.form['nombre']
+    raza = request.form['raza']
+    edad = request.form['edad']
+    peso = request.form['peso']
+    cliente_id = request.form['cliente_id']
+    medicamento_id = request.form['medicamento_id']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("""
+        UPDATE mascotas 
+        SET nombre=%s, raza=%s, edad=%s, peso=%s, cliente_id=%s, medicamento_id=%s
+        WHERE id=%s
+    """, (nombre, raza, edad, peso, cliente_id, medicamento_id, id))
+
+    mysql.connection.commit()
     return redirect('/mascotas')
 
 @app.route('/eliminar_mascota/<id>')

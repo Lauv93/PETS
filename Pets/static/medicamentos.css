@@ -6,7 +6,7 @@ text-align:center;
 }
 
 header{
-background:#2c3e50;
+background:#f071d0;
 color:white;
 padding:25px;
 }
@@ -35,7 +35,7 @@ border:1px solid #ccc;
 }
 
 form button{
-background:#e67e22;
+background:#8e44ad;
 color:white;
 border:none;
 padding:10px 20px;
@@ -54,7 +54,7 @@ background:white;
 }
 
 th{
-background:#34495e;
+background:#d813ad;
 color:white;
 padding:10px;
 }
@@ -78,5 +78,5 @@ nav a{
 margin:0 10px;
 text-decoration:none;
 font-weight:bold;
-color:#2c3e50;
+color:#24c1cc;
 }

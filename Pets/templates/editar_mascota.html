@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Mascota</title>
+    <link rel="stylesheet" href="/static/mascotas.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Sistema PETS</h1>
+</header>
+
+<main>
+
+<section>
+
+<h2>Editar Mascota</h2>
+
+<form action="/actualizar_mascota" method="POST">
+
+<input type="hidden" name="id" value="{{mascota[0]}}">
+
+<input type="text" name="nombre" value="{{mascota[1]}}" required>
+
+
+<input type="text" name="raza" value="{{mascota[2]}}">
+
+
+<input type="number" name="edad" value="{{mascota[3]}}">
+
+
+<input type="text" name="peso" value="{{mascota[4]}}">
+
+
+<input type="text" name="cliente_id" value="{{mascota[5]}}">
+
+
+<input type="text" name="medicamento_id" value="{{mascota[6]}}">
+<br>
+
+<button type="submit">Actualizar</button>
+
+</form>
+
+<br>
+
+<a href="/mascotas">Volver</a>
+
+</section>
+
+</main>
+
+</body>
+</html>
