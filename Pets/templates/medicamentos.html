@@ -40,6 +40,12 @@
 
 <h2>Lista de Medicamentos</h2>
 
+{% if request.args.get('error') %}
+<p style="color:red; font-weight:bold;">
+No se puede eliminar el medicamento porque está asignado a una mascota
+</p>
+{% endif %}
+
 <table>
 
 <tr>

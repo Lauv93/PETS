@@ -78,9 +78,16 @@ def actualizar_cliente():
 
 @app.route('/eliminar_cliente/<cedula>')
 def eliminar_cliente(cedula):
-
     cursor = mysql.connection.cursor()
-    cursor.execute("DELETE FROM clientes WHERE cedula=%s",(cedula,))
+
+    # Validar si tiene mascotas
+    cursor.execute("SELECT * FROM mascotas WHERE cliente_id = %s", (cedula,))
+    mascotas = cursor.fetchall()
+
+    if mascotas:
+        return redirect('/clientes?error=1')
+
+    cursor.execute("DELETE FROM clientes WHERE cedula = %s", (cedula,))
     mysql.connection.commit()
 
     return redirect('/clientes')
@@ -113,11 +120,18 @@ def agregar_medicamento():
 
     return redirect('/medicamentos')
 
-@app.route('/eliminar_medicamento/<id>')
+@app.route('/eliminar_medicamento/<int:id>')
 def eliminar_medicamento(id):
-
     cursor = mysql.connection.cursor()
-    cursor.execute("DELETE FROM medicamentos WHERE id=%s",(id,))
+
+    # Validar si está en uso
+    cursor.execute("SELECT * FROM mascotas WHERE medicamento_id = %s", (id,))
+    mascotas = cursor.fetchall()
+
+    if mascotas:
+        return redirect('/medicamentos?error=1')
+
+    cursor.execute("DELETE FROM medicamentos WHERE id = %s", (id,))
     mysql.connection.commit()
 
     return redirect('/medicamentos')

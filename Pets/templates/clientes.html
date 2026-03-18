@@ -45,6 +45,12 @@
 
 <h2>Lista de Clientes</h2>
 
+{% if request.args.get('error') %}
+<p style="color:red; font-weight:bold;">
+No se puede eliminar el cliente porque tiene mascotas asociadas
+</p>
+{% endif %}
+
 <table>
 
 <tr>
